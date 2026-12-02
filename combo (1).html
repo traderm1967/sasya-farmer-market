@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combo Packs & Function Orders - Ooru Santha</title>
+    <link rel="stylesheet" href="style.css?v=2026.13">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .cb-wrap { max-width: 1000px; margin: 0 auto; padding: 0 15px; }
+        .cb-title { color: #14532d; margin: 28px 0 6px; font-size: 22px; }
+        .cb-sub { color: #475569; font-size: 13px; margin: 0 0 14px; }
+        .cb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+        .cb-card { background: #fff; border: 1px solid #86efac; border-radius: 10px; padding: 14px; }
+        .cb-card h4 { margin: 0 0 6px; color: #14532d; font-size: 16px; }
+        .cb-card p { margin: 0 0 8px; font-size: 13px; color: #475569; }
+        .cb-price { font-weight: bold; color: #166534; font-size: 16px; }
+        .cb-old { text-decoration: line-through; color: #9ca3af; font-size: 12px; margin-left: 6px; }
+        .cb-btn { background: #2d6a4f; color: #fff; border: none; padding: 9px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px; }
+        .cb-btn.wa { background: #25d366; }
+        .cb-btn:disabled { background: #9ca3af; cursor: not-allowed; }
+        .cb-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+        .cb-chip { background: #e8f5e9; border: 1px solid #86efac; color: #14532d; padding: 5px 12px; border-radius: 16px; cursor: pointer; font-size: 12px; font-weight: bold; }
+        .cb-chip.on { background: #2d6a4f; color: #fff; }
+        .cb-row { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; margin-bottom: 6px; gap: 8px; }
+        .cb-qty { display: flex; align-items: center; gap: 8px; }
+        .cb-qty button { width: 28px; height: 28px; border: 1px solid #86efac; background: #f0fdf4; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .cb-qty span { min-width: 20px; text-align: center; font-weight: bold; }
+        .cb-box { background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px; padding: 14px; margin-top: 12px; }
+        .cb-form input, .cb-form select, .cb-form textarea { width: 100%; padding: 9px; margin-bottom: 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 13px; font-family: inherit; }
+        .cb-note { font-size: 12px; color: #92400e; background: #fef3c7; border-radius: 6px; padding: 8px 10px; margin: 8px 0; }
+    </style>
+</head>
+<body>
+
+    <header style="background: #2d6a4f; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <h1 style="margin: 0; font-size: 20px; cursor: pointer;" onclick="window.location.href='index.html'">🌿 Ooru Santha</h1>
+        <button class="cart-btn" onclick="openCart()" style="background: #52b788; color: white; border: none; padding: 8px 14px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 13px;">
+            🛒 Cart (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <nav style="background: #1b4332; padding: 10px 0; overflow-x: auto; white-space: nowrap; text-align: center;">
+        <div style="display: inline-flex; gap: 8px; padding: 0 15px; align-items: center;">
+            <a href="index.html" style="color: white; text-decoration: none; padding: 6px 14px; background: rgba(255,255,255,0.15); border-radius: 20px; font-size: 13px; font-weight: 600;">🏠 Home</a>
+            <a href="vegetables.html" style="color: white; text-decoration: none; padding: 6px 14px; background: rgba(255,255,255,0.15); border-radius: 20px; font-size: 13px; font-weight: 600;">🥦 Vegetables</a>
+            <a href="fruits.html" style="color: white; text-decoration: none; padding: 6px 14px; background: rgba(255,255,255,0.15); border-radius: 20px; font-size: 13px; font-weight: 600;">🍎 Fruits</a>
+            <a href="grains.html" style="color: white; text-decoration: none; padding: 6px 14px; background: rgba(255,255,255,0.15); border-radius: 20px; font-size: 13px; font-weight: 600;">🌾 Grains</a>
+            <a href="pulses.html" style="color: white; text-decoration: none; padding: 6px 14px; background: rgba(255,255,255,0.15); border-radius: 20px; font-size: 13px; font-weight: 600;">🫘 Pulses</a>
+            <a href="oils.html" style="color: white; text-decoration: none; padding: 6px 14px; background: rgba(255,255,255,0.15); border-radius: 20px; font-size: 13px; font-weight: 600;">🛢️ Oils</a>
+            <a href="sweets.html" style="color: white; text-decoration: none; padding: 6px 14px; background: rgba(255,255,255,0.15); border-radius: 20px; font-size: 13px; font-weight: 600;">🍬 Sweets</a>
+            <a href="combo.html" style="color: white; text-decoration: none; padding: 6px 14px; background: #52b788; border-radius: 20px; font-size: 13px; font-weight: 600;">🎁 Combos & Functions</a>
+            <a href="about.html" style="color: white; text-decoration: none; padding: 6px 14px; background: rgba(255,255,255,0.15); border-radius: 20px; font-size: 13px; font-weight: 600;">About Us</a>
+        </div>
+    </nav>
+
+    <div style="text-align: center; padding: 20px 10px; background: #fce7f3;">
+        <h2 style="color: #9d174d; margin: 0;">🎁 కాంబో ప్యాక్‌లు & ఫంక్షన్ ఆర్డర్లు</h2>
+        <p style="color: #be185d; margin: 5px 0 0; font-size: 14px;">పెళ్లి, పుట్టినరోజు, గృహప్రవేశం, పండుగలకు మీకు నచ్చినట్లు</p>
+    </div>
+
+    <div class="cb-wrap">
+
+        <!-- 1. Ready-made combos -->
+        <h3 class="cb-title">1️⃣ రెడీమేడ్ కాంబో ప్యాక్‌లు</h3>
+        <p class="cb-sub">మేము సిద్ధం చేసిన ప్యాక్‌లు. కార్ట్‌లో వేసి ఆర్డర్ చేయండి.</p>
+        <div id="combo-list" class="cb-grid"></div>
+
+        <!-- 2. Build your own -->
+        <h3 class="cb-title">2️⃣ మీకు నచ్చినట్లు మీరే తయారుచేసుకోండి</h3>
+        <p class="cb-sub">విభాగం, ఉత్పత్తిని డ్రాప్‌డౌన్ నుండి ఎంచుకుని, పరిమాణం పెట్టి "జోడించండి" నొక్కండి.</p>
+        <div class="cb-box cb-form" style="margin-top:0;">
+            <label style="font-size:12px; font-weight:bold; color:#14532d;">విభాగం</label>
+            <select id="cb-cat" onchange="fillProductSelect()"></select>
+            <label style="font-size:12px; font-weight:bold; color:#14532d;">ఉత్పత్తి</label>
+            <select id="cb-prod"></select>
+            <div style="display:flex; gap:8px;">
+                <select id="cb-qty" style="flex:1; margin-bottom:0;">
+                    <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+                    <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+                </select>
+                <button type="button" class="cb-btn" style="flex:1;" onclick="addSelected()">➕ జోడించండి</button>
+            </div>
+        </div>
+        <div class="cb-box">
+            <strong>🎁 మీ బాక్స్:</strong>
+            <div id="cb-summary" style="margin: 8px 0;">ఇంకా ఏమీ ఎంచుకోలేదు</div>
+            <div style="font-weight: bold; color: #166534; font-size: 17px; margin-bottom: 10px;">మొత్తం: <span id="cb-total">₹0</span></div>
+            <button id="cb-add" class="cb-btn" onclick="addBoxToCart()" disabled>🛒 ఈ బాక్స్ కార్ట్‌లో వేయండి</button>
+        </div>
+
+        <!-- 3. Function / event order -->
+        <h3 class="cb-title">3️⃣ ఫంక్షన్ / పెద్ద ఆర్డర్ అభ్యర్థన</h3>
+        <p class="cb-sub">పైన ఎంచుకున్నవి (లేదా మీ అవసరం రాసి) పంపండి. WhatsApp ద్వారా మాట్లాడి ధర, తేదీ నిర్ధారిస్తాము.</p>
+        <div class="cb-box cb-form">
+            <input type="text" id="ev-name" placeholder="మీ పేరు *">
+            <input type="tel" id="ev-phone" placeholder="ఫోన్ నంబర్ *">
+            <select id="ev-type">
+                <option value="Wedding (పెళ్లి)">Wedding (పెళ్లి)</option>
+                <option value="Engagement (నిశ్చితార్థం)">Engagement (నిశ్చితార్థం)</option>
+                <option value="Housewarming (గృహప్రవేశం)">Housewarming (గృహప్రవేశం)</option>
+                <option value="Birthday (పుట్టినరోజు)">Birthday (పుట్టినరోజు)</option>
+                <option value="Festival (పండుగ)">Festival (పండుగ)</option>
+                <option value="Other (ఇతర)">Other (ఇతర)</option>
+            </select>
+            <input type="date" id="ev-date" placeholder="ఫంక్షన్ తేదీ *">
+            <input type="number" id="ev-guests" min="1" placeholder="అతిథుల సంఖ్య (సుమారు)">
+            <input type="text" id="ev-address" placeholder="డెలివరీ చిరునామా *">
+            <textarea id="ev-notes" rows="3" placeholder="ప్రత్యేక సూచనలు (ఉదా. తక్కువ తీపి, పేరు రాయించాలి, ప్యాకింగ్ రకం, కావలసిన పరిమాణాలు)"></textarea>
+            <div class="cb-note">⚠️ ఇది ఆర్డర్ నిర్ధారణ కాదు, అభ్యర్థన మాత్రమే. ధర, అందుబాటు, డెలివరీ తేదీని WhatsApp లో నిర్ధారిస్తాము. పెద్ద ఆర్డర్లకు ముందుగానే చెప్పండి. డెలివరీ తిరుపతి టౌన్‌లో మాత్రమే.</div>
+            <button type="button" class="cb-btn wa" onclick="sendEventRequest()">💬 WhatsApp లో అభ్యర్థన పంపండి</button>
+        </div>
+        <div style="height: 30px;"></div>
+    </div>
+
+    <!-- Cart Sidebar (same ids the shared script.js uses) -->
+    <div id="cart-overlay" onclick="closeCart()" class="cart-overlay"></div>
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>🛒 Your Cart</h3>
+            <button onclick="closeCart()" class="close-cart-btn" style="background:none; border:none; font-size:20px; cursor:pointer;">&times;</button>
+        </div>
+        <div id="cart-items-container" class="cart-body"></div>
+        <div class="cart-footer"></div>
+    </div>
+
+    <footer style="background-color: #0d5c2e; color: white; padding: 30px 20px 15px; margin-top: 30px; text-align: center; font-size: 13px;">
+        <p style="margin: 4px 0;">📍 Tirupati Town, Andhra Pradesh &nbsp;|&nbsp; 📞 +91 8977881224</p>
+        <p style="margin: 10px 0 0; color: #cbd5e1;">© 2026 Ooru Santha. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js?v=2026.13"></script>
+    <script>
+        // ===== ✏️ మీరు మార్చుకోవచ్చు: రెడీమేడ్ కాంబోలు =====
+        // items: ఉత్పత్తి id (script.js లోని id), qty: ఎన్ని యూనిట్లు (kg / litre)
+        // discountPercent: తగ్గింపు శాతం (0 అంటే తగ్గింపు లేదు)
+        // ధర ఆటోమేటిక్‌గా ఉత్పత్తుల ధరల నుండి లెక్కించబడుతుంది. ఏ ఉత్పత్తి ధర ₹0 ఉన్నా ఆ కాంబో కనిపించదు.
+        const COMBOS = [
+            { name: "🍬 సంప్రదాయ స్వీట్ బాక్స్", desc: "అరిసెలు + బొబ్బట్లు + రవ్వ లడ్డు", items: [{ id: 601, qty: 1 }, { id: 603, qty: 1 }, { id: 611, qty: 1 }], discountPercent: 0 },
+            { name: "🛢️ వంటింటి నూనెల ప్యాక్", desc: "వేరుశనగ నూనె + నువ్వుల నూనె", items: [{ id: 501, qty: 1 }, { id: 503, qty: 1 }], discountPercent: 0 }
+        ];
+
+        let sel = {};            // ఎంచుకున్న వస్తువులు: id -> qty
+        let activeCat = 'all';
+
+        function pricedProducts() {
+            return getProductsWithDiscounts().filter(p => {
+                const okCat = (typeof CATEGORY_AVAILABLE === 'undefined') || CATEGORY_AVAILABLE[p.category] !== false;
+                return p.isPublished !== false && Number(p.price) > 0 && okCat;
+            });
+        }
+        function money(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+
+        // ---------- 1. Ready-made combos ----------
+        function renderCombos() {
+            const all = getProductsWithDiscounts();
+            const box = document.getElementById('combo-list');
+            let html = '';
+            COMBOS.forEach((c, idx) => {
+                let sum = 0, ok = true;
+                c.items.forEach(it => {
+                    const p = all.find(x => x.id == it.id);
+                    if (!p || !(Number(p.price) > 0) || p.isPublished === false) ok = false; else sum += p.price * it.qty;
+                });
+                if (!ok) return;
+                const price = Math.round(sum * (1 - (c.discountPercent || 0) / 100));
+                html += `<div class="cb-card"><h4>${c.name}</h4><p>${c.desc}</p>
+                    <div class="cb-price">${money(price)}${c.discountPercent ? `<span class="cb-old">${money(sum)}</span>` : ''}</div>
+                    <button class="cb-btn" style="margin-top:8px;" onclick="addComboToCart(${idx})">🛒 కార్ట్‌లో వేయండి</button></div>`;
+            });
+            box.innerHTML = html || '<p style="color:#64748b; font-size:13px;">కాంబో ప్యాక్‌లు త్వరలో వస్తాయి. ఈలోగా కింద మీకు నచ్చినట్లు మీరే తయారుచేసుకోవచ్చు 👇</p>';
+        }
+
+        function addComboToCart(idx) {
+            const c = COMBOS[idx], all = getProductsWithDiscounts();
+            let sum = 0;
+            c.items.forEach(it => { const p = all.find(x => x.id == it.id); sum += p.price * it.qty; });
+            const price = Math.round(sum * (1 - (c.discountPercent || 0) / 100));
+            pushCustomToCart(c.name + ' (' + c.desc + ')', price);
+        }
+
+        // ---------- 2. Build your own (డ్రాప్‌డౌన్ల ద్వారా) ----------
+        function fillCats() {
+            const label = { vegetables: '🥦 కూరగాయలు', fruits: '🍎 పండ్లు', grains: '🌾 ధాన్యాలు', pulses: '🫘 పప్పులు', oils: '🛢️ నూనెలు', sweets: '🍬 స్వీట్లు' };
+            const cats = [...new Set(pricedProducts().map(p => p.category))];
+            document.getElementById('cb-cat').innerHTML = '<option value="all">అన్ని విభాగాలు</option>' +
+                cats.map(c => `<option value="${c}">${label[c] || c}</option>`).join('');
+            fillProductSelect();
+        }
+
+        function fillProductSelect() {
+            const c = document.getElementById('cb-cat').value;
+            const list = pricedProducts().filter(p => c === 'all' || p.category === c);
+            document.getElementById('cb-prod').innerHTML = list.length
+                ? '<option value="">-- ఉత్పత్తిని ఎంచుకోండి --</option>' + list.map(p => `<option value="${p.id}">${p.name} (${money(p.price)} / ${p.unit || 'kg'})</option>`).join('')
+                : '<option value="">ఈ విభాగంలో ఉత్పత్తులు లేవు</option>';
+        }
+
+        function addSelected() {
+            const id = document.getElementById('cb-prod').value;
+            if (!id) { alert('ముందు ఉత్పత్తిని ఎంచుకోండి!'); return; }
+            const qty = Number(document.getElementById('cb-qty').value) || 1;
+            sel[id] = (sel[id] || 0) + qty;
+            document.getElementById('cb-prod').value = '';
+            updateSummary();
+        }
+
+        function changeQty(id, d) {
+            const n = Math.max(0, (sel[id] || 0) + d);
+            if (n === 0) delete sel[id]; else sel[id] = n;
+            updateSummary();
+        }
+        function removeItem(id) { delete sel[id]; updateSummary(); }
+
+        function selectionLines() {
+            const all = getProductsWithDiscounts();
+            let lines = [], total = 0;
+            Object.keys(sel).forEach(id => {
+                const p = all.find(x => x.id == id);
+                if (!p) return;
+                lines.push(`${p.name} x ${sel[id]} ${p.unit || 'kg'} = ${money(p.price * sel[id])}`);
+                total += p.price * sel[id];
+            });
+            return { lines, total };
+        }
+
+        function updateSummary() {
+            const s = selectionLines();
+            const all = getProductsWithDiscounts();
+            const ids = Object.keys(sel);
+            document.getElementById('cb-summary').innerHTML = ids.length ? ids.map(id => {
+                const p = all.find(x => x.id == id);
+                if (!p) return '';
+                return `<div class="cb-row"><div><strong style="font-size:13px;">${p.name}</strong><br><span style="font-size:12px; color:#166534;">${sel[id]} ${p.unit || 'kg'} × ${money(p.price)} = ${money(p.price * sel[id])}</span></div>
+                    <div class="cb-qty"><button onclick="changeQty(${p.id}, -1)">−</button><span>${sel[id]}</span><button onclick="changeQty(${p.id}, 1)">+</button><button onclick="removeItem(${p.id})" style="border-color:#fca5a5; background:#fef2f2;">✕</button></div></div>`;
+            }).join('') : '<span style="font-size:13px; color:#64748b;">ఇంకా ఏమీ ఎంచుకోలేదు</span>';
+            document.getElementById('cb-total').textContent = money(s.total);
+            document.getElementById('cb-add').disabled = s.lines.length === 0;
+        }
+
+        function addBoxToCart() {
+            const s = selectionLines();
+            if (!s.lines.length) return;
+            const short = s.lines.map(l => l.split(' = ')[0]).join(', ');
+            pushCustomToCart('🎁 My Custom Box (' + short + ')', s.total);
+            sel = {}; updateSummary();
+        }
+
+        // కస్టమ్ బాక్స్‌ను కార్ట్‌లో చేర్చడం (script.js లోని cart ను వాడుతుంది)
+        function pushCustomToCart(name, price) {
+            cart.push({ id: Date.now(), name: name, price: price, unit: 'box', category: 'combo', quantity: 1 });
+            saveCart();
+            updateCartUI();
+            openCart();
+        }
+
+        // ---------- 3. Function / event request ----------
+        function sendEventRequest() {
+            const v = id => document.getElementById(id).value.trim();
+            const name = v('ev-name'), phone = v('ev-phone'), date = v('ev-date'), address = v('ev-address'), notes = v('ev-notes');
+            const s = selectionLines();
+            if (!name || !phone || !date || !address) { alert('దయచేసి పేరు, ఫోన్, తేదీ, చిరునామా నింపండి!'); return; }
+            if (!s.lines.length && !notes) { alert('పైన ఏదైనా ఎంచుకోండి, లేదా ప్రత్యేక సూచనల్లో మీకు ఏం కావాలో రాయండి!'); return; }
+
+            let msg = `*Function / Bulk Order Request - Ooru Santha*\n\n` +
+                `*Name:* ${name}\n*Phone:* ${phone}\n*Event:* ${v('ev-type')}\n*Date:* ${date}\n` +
+                `*Guests:* ${v('ev-guests') || '-'}\n*Address:* ${address}\n\n`;
+            if (s.lines.length) msg += `*Selected items:*\n${s.lines.map(l => '- ' + l).join('\n')}\n*Estimated total:* ${money(s.total)} (తుది ధర నిర్ధారణ తర్వాత)\n\n`;
+            if (notes) msg += `*Notes:* ${notes}\n`;
+
+            window.open(`https://wa.me/${OWNER_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const d = new Date(); d.setDate(d.getDate() + 1);
+            document.getElementById('ev-date').min = d.toISOString().split('T')[0];
+            renderCombos();
+            fillCats();
+            updateSummary();
+        });
+    </script>
+</body>
+</html>
