@@ -84,19 +84,30 @@ try {
     cart = []; wishlist = []; orderHistory = [];
 }
 
-// Force merge all 37 default products with any admin-added products
+// ధరలు/ఉత్పత్తులు script.js లో మార్చినప్పుడు, ఈ సంఖ్యను పెంచండి (ఉదా. "2026.15")
+const PRODUCTS_VERSION = "2026.14";
+
 function initProducts() {
     try {
         let savedData = localStorage.getItem('sasya_all_products');
         let parsed = savedData ? JSON.parse(savedData) : [];
+        let savedVersion = localStorage.getItem('sasya_products_version');
 
         if (Array.isArray(parsed) && parsed.length > 0) {
-            const existingIds = new Set(parsed.map(p => Number(p.id)));
-            const missingDefaults = defaultProducts.filter(dp => !existingIds.has(Number(dp.id)));
-            products = [...parsed, ...missingDefaults];
+            if (savedVersion !== PRODUCTS_VERSION) {
+                // కొత్త వెర్షన్: డిఫాల్ట్ ఉత్పత్తులను script.js నుండి తీసుకుని, admin లో జోడించినవి ఉంచుతుంది
+                const defaultIds = new Set(defaultProducts.map(d => Number(d.id)));
+                const adminAdded = parsed.filter(p => !defaultIds.has(Number(p.id)));
+                products = [...defaultProducts, ...adminAdded];
+            } else {
+                const existingIds = new Set(parsed.map(p => Number(p.id)));
+                const missingDefaults = defaultProducts.filter(dp => !existingIds.has(Number(dp.id)));
+                products = [...parsed, ...missingDefaults];
+            }
         } else {
             products = [...defaultProducts];
         }
+        localStorage.setItem('sasya_products_version', PRODUCTS_VERSION);
         localStorage.setItem('sasya_all_products', JSON.stringify(products));
     } catch (e) {
         products = [...defaultProducts];
